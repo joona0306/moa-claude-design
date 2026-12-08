@@ -154,7 +154,7 @@ export function ConfirmStep({
           <div id="agreement" />
         </div>
       ) : (
-        <p className={styles.notice}>결제 키(NEXT_PUBLIC_TOSS_CLIENT_KEY)가 없어 결제할 수 없어요. .env.local 을 확인해 주세요.</p>
+        <p className={styles.notice}>이 데모에서는 결제 단계를 진행할 수 없어요. 후원 내용 확인까지만 둘러봐 주세요.</p>
       )}
       <p className={styles.notice}>
         테스트 결제예요 — 실제로 돈이 나가지 않아요.
