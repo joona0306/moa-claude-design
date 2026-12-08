@@ -60,9 +60,9 @@ const PROJECTS: SeedProject[] = [
     image: photo("photo-1540932239986-30128078f3c5"),
     raisedRate: 78,
     rewards: [
-      { title: "[얼리버드] 조명 1개", description: "선착순 30명 한정 할인", price: 29_000, limitQty: 30, deliveryOffset: 3 },
-      { title: "구리 펜던트 조명 1개", description: "조명 본체 + 전구 + 설치 설명서", price: 35_000, limitQty: 100, deliveryOffset: 3 },
-      { title: "조명 1개 + 각인 서비스", description: "원하는 문구를 조명 안쪽에 새겨 드려요", price: 62_000, limitQty: 30, deliveryOffset: 4 },
+      { title: "[얼리버드] 조명 1개", description: "선착순 30명 한정 할인", price: 29_000, limitQty: 30, deliveryOffset: 8 },
+      { title: "구리 펜던트 조명 1개", description: "조명 본체 + 전구 + 설치 설명서", price: 35_000, limitQty: 100, deliveryOffset: 8 },
+      { title: "조명 1개 + 각인 서비스", description: "원하는 문구를 조명 안쪽에 새겨 드려요", price: 62_000, limitQty: 30, deliveryOffset: 9 },
     ],
   },
   {
@@ -76,8 +76,8 @@ const PROJECTS: SeedProject[] = [
     image: photo("photo-1536936812504-0e77dc3f0b40"),
     raisedRate: 132,
     rewards: [
-      { title: "머그 1개", description: "색은 랜덤으로 보내 드려요", price: 32_000, limitQty: null, deliveryOffset: 2 },
-      { title: "머그 2개 세트", description: "한 쌍으로 어울리는 색 조합", price: 58_000, limitQty: 40, deliveryOffset: 2 },
+      { title: "머그 1개", description: "색은 랜덤으로 보내 드려요", price: 32_000, limitQty: null, deliveryOffset: 7 },
+      { title: "머그 2개 세트", description: "한 쌍으로 어울리는 색 조합", price: 58_000, limitQty: 40, deliveryOffset: 7 },
     ],
   },
   {
@@ -91,8 +91,8 @@ const PROJECTS: SeedProject[] = [
     image: photo("photo-1733595223339-d1ae819e4d8e"),
     raisedRate: 32,
     rewards: [
-      { title: "사진집 1권", description: "A5, 192쪽", price: 22_000, limitQty: null, deliveryOffset: 1 },
-      { title: "사진집 + 엽서 5장", description: "엽서는 이번 쇄 한정", price: 28_000, limitQty: 50, deliveryOffset: 1 },
+      { title: "사진집 1권", description: "A5, 192쪽", price: 22_000, limitQty: null, deliveryOffset: 6 },
+      { title: "사진집 + 엽서 5장", description: "엽서는 이번 쇄 한정", price: 28_000, limitQty: 50, deliveryOffset: 6 },
     ],
   },
   {
@@ -105,7 +105,7 @@ const PROJECTS: SeedProject[] = [
     deadlineOffset: 140,
     image: photo("photo-1748016276313-7f9b25de7376"),
     raisedRate: 64,
-    rewards: [{ title: "에세이 1권", description: "저자 서명본", price: 18_000, limitQty: null, deliveryOffset: 2 }],
+    rewards: [{ title: "에세이 1권", description: "저자 서명본", price: 18_000, limitQty: null, deliveryOffset: 7 }],
   },
   {
     creator: { username: "band_3am", name: "밴드 새벽세시" },
@@ -118,8 +118,8 @@ const PROJECTS: SeedProject[] = [
     image: photo("photo-1524368535928-5b5e00ddc76b"),
     raisedRate: 91,
     rewards: [
-      { title: "공연 티켓 1매", description: "지정석", price: 35_000, limitQty: 150, deliveryOffset: 1 },
-      { title: "티켓 + 라이브 음반", description: "음반은 공연 후 발송", price: 55_000, limitQty: 100, deliveryOffset: 3 },
+      { title: "공연 티켓 1매", description: "지정석", price: 35_000, limitQty: 150, deliveryOffset: 6 },
+      { title: "티켓 + 라이브 음반", description: "음반은 공연 후 발송", price: 55_000, limitQty: 100, deliveryOffset: 8 },
     ],
   },
   {
@@ -132,7 +132,7 @@ const PROJECTS: SeedProject[] = [
     deadlineOffset: 145,
     image: photo("photo-1607006344152-62699f97b42c"),
     raisedRate: 104,
-    rewards: [{ title: "비누 3개 세트", description: "무향·라벤더·쑥", price: 24_000, limitQty: null, deliveryOffset: 1 }],
+    rewards: [{ title: "비누 3개 세트", description: "무향·라벤더·쑥", price: 24_000, limitQty: null, deliveryOffset: 6 }],
   },
   // 이미 끝난 프로젝트 (성공·실패 예시)
   {
