@@ -194,8 +194,11 @@ p {
   margin: 0;
 }
 
+/* 링크는 본문 색 + 밑줄. 레드는 응원(달성률·진행 막대)과 후원하기에만 쓴다 — DESIGN.md 5절 */
 a {
-  color: var(--color-primary);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 img {
