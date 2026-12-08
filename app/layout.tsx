@@ -18,7 +18,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "모아 — 작은 응원이 모여 창작이 돼요",
-  description: "창작자의 프로젝트를 후원하는 크라우드펀딩 서비스 (교재 예시)",
+  description: "창작자의 프로젝트를 후원하는 크라우드펀딩 서비스 (학습용 예시)",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

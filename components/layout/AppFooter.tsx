@@ -10,7 +10,7 @@ export function AppFooter() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p className="text-caption text-muted">모아는 크라우드펀딩 교재의 예시 서비스예요. 결제는 모두 테스트라 실제로 돈이 나가지 않아요.</p>
+        <p className="text-caption text-muted">모아는 크라우드펀딩 학습용 예시 서비스예요. 결제는 모두 테스트라 실제로 돈이 나가지 않아요.</p>
         <nav className={styles.links} aria-label="서비스 안내">
           <Link href="/privacy" className="text-caption">
             개인정보 처리 안내

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <main className={`container ${styles.page}`}>
       <h1 className="text-heading-l">개인정보 처리 안내</h1>
       <p className="text-body-m text-muted">
-        모아는 크라우드펀딩 교재를 따라 만든 <strong>학습용 서비스</strong>예요. 결제는 모두 테스트라 실제로 돈이 나가지 않아요. 오프라인 스터디에서 운영을 연습하는 동안만 운영해요.
+        모아는 크라우드펀딩 흐름을 보여 주는 <strong>학습용 예시 서비스</strong>예요. 결제는 모두 테스트라 실제로 돈이 나가지 않아요.
       </p>
 
       <section>
@@ -53,8 +53,8 @@ export default function PrivacyPage() {
             </tr>
             <tr>
               <td>화면을 볼 때</td>
-              <td>브라우저 쿠키의 무작위 값(방문자 구분), 화면 테마 설정</td>
-              <td>&ldquo;상세를 본 사람 중 몇 명이 후원했나&rdquo; 통계 — 계정·IP 와 연결하지 않아요</td>
+              <td>화면 테마 설정(브라우저 쿠키)</td>
+              <td>다음에 왔을 때도 고른 테마로 보여 주기</td>
             </tr>
             <tr>
               <td>요청이 너무 많을 때</td>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         <h2 className="text-heading-m">누가 볼 수 있나요</h2>
         <ul className={styles.list}>
           <li>배송지는 <strong>그 프로젝트의 창작자만</strong> 볼 수 있어요. 다른 사용자는 볼 수 없어요.</li>
-          <li>운영자(스터디 진행자)는 서비스 운영과 문제 해결을 위해 데이터베이스를 볼 수 있어요.</li>
+          <li>운영자는 서비스 운영과 문제 해결을 위해 데이터베이스를 볼 수 있어요.</li>
         </ul>
       </section>
 
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
       <section>
         <h2 className="text-heading-m">언제까지 보관하나요</h2>
         <ul className={styles.list}>
-          <li><strong>스터디가 끝나면 모든 계정과 후원 기록을 지워요.</strong></li>
+          <li><strong>서비스 운영을 마치면 모든 계정과 후원 기록을 지워요.</strong></li>
           <li>그 전이라도 지워 달라고 하면 바로 지워요. 아직 &ldquo;탈퇴&rdquo; 버튼이 없어서 운영자에게 알려 주세요.</li>
         </ul>
       </section>
@@ -97,18 +97,18 @@ export default function PrivacyPage() {
         <h2 className="text-heading-m">문의·삭제 요청</h2>
         {feedbackUrl ? (
           <p className="text-body-m">
-            스터디 진행자에게 직접 말하거나{" "}
+            운영자에게 직접 말하거나{" "}
             <a href={feedbackUrl} target="_blank" rel="noopener noreferrer">
               의견 보내기<span className="sr-only"> (새 탭에서 열림)</span>
             </a>
             로 알려 주세요.
           </p>
         ) : (
-          <p className="text-body-m">스터디 진행자에게 직접 알려 주세요.</p>
+          <p className="text-body-m">운영자에게 직접 알려 주세요.</p>
         )}
       </section>
 
-      <p className="text-caption text-muted">마지막 수정: 2026-09-28 · 학습용 안내문이며 법률 검토를 받은 약관이 아니에요.</p>
+      <p className="text-caption text-muted">마지막 수정: 2026-12-09 · 학습용 안내문이며 법률 검토를 받은 약관이 아니에요.</p>
     </main>
   );
 }
