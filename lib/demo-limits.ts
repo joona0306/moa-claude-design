@@ -11,10 +11,16 @@ export const WRITE_LIMITS = {
   fundingStart: { limit: 20, windowSeconds: 60 * 60, message: "후원은 한 시간에 20번까지 시작할 수 있어요. 잠시 후 다시 시도해 주세요" },
 } as const;
 
+// 계정 하나를 여럿이 함께 쓸 때, 모두 합친 상한 = 한 사람 한도 × 이 값
+const ACCOUNT_CAP_TIMES = 5;
+
 // 한도 안이면 null, 넘었으면 사용자에게 보여 줄 문장을 돌려준다
 export async function checkWriteLimit(db: Db, kind: keyof typeof WRITE_LIMITS, userId: string): Promise<string | null> {
   const rule = WRITE_LIMITS[kind];
   const ip = clientIp(await headers());
-  const rate = await consumeRateLimit(db, `write:${kind}:${userId}:${ip}`, rule.limit, rule.windowSeconds);
-  return rate.allowed ? null : rule.message;
+  const mine = await consumeRateLimit(db, `write:${kind}:${userId}:${ip}`, rule.limit, rule.windowSeconds);
+  if (!mine.allowed) return rule.message;
+  // IP 머리말은 요청하는 쪽이 꾸며 보낼 수 있으므로, IP와 관계없는 계정 전체 상한(한도의 5배)도 함께 둔다
+  const account = await consumeRateLimit(db, `write:${kind}:${userId}`, rule.limit * ACCOUNT_CAP_TIMES, rule.windowSeconds);
+  return account.allowed ? null : "이 더미 계정을 함께 쓰는 사람들의 사용량이 다 찼어요. 나중에 다시 하거나 다른 더미 계정으로 시도해 주세요";
 }
