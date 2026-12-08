@@ -1,4 +1,6 @@
 // 예시 계정 비밀번호 바꾸기:  NEW_SEED_PASSWORD=새비밀번호 npm run db:lock-seed
+// 관리자(role=admin)는 빼고 바꾸기:  EXCEPT_ADMIN=1 NEW_SEED_PASSWORD=새비밀번호 npm run db:lock-seed
+//   (README 에 후원자·창작자 계정 비밀번호를 공개할 때 쓴다. 관리자 비밀번호는 그대로 둔다)
 //
 // 왜: scripts/seed.mts 의 예시 계정 비밀번호(moa-dev-1234)는 코드에 적혀 있어 누구나 볼 수 있다.
 //     개발 DB(tumblbug_dev)를 공개 배포 주소에 연결하면, 그 비밀번호로 누구나 관리자·창작자로 로그인할 수 있다.
@@ -11,6 +13,7 @@ import { existsSync } from "node:fs";
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const NEW_PASSWORD = process.env.NEW_SEED_PASSWORD ?? "";
+const EXCEPT_ADMIN = process.env.EXCEPT_ADMIN === "1";
 if (NEW_PASSWORD.length < 12) {
   console.error("[lock-seed] NEW_SEED_PASSWORD 에 12자 이상의 새 비밀번호를 넣어 실행해 주세요 (코드·저장소에는 적지 않는다)");
   process.exit(1);
@@ -26,7 +29,7 @@ if (!/_(dev|test)$/.test(dbName)) {
   process.exit(1);
 }
 
-const { and, eq, inArray, like, or } = await import("drizzle-orm");
+const { and, eq, inArray, like, ne, or } = await import("drizzle-orm");
 const { db } = await import("@/db");
 const { account, session, user } = await import("@/db/schema");
 const { auth } = await import("@/lib/auth");
@@ -34,7 +37,12 @@ const { auth } = await import("@/lib/auth");
 const targets = await db
   .select({ id: user.id })
   .from(user)
-  .where(or(like(user.email, "%@seed.moa.test"), like(user.email, "%@e2e.moa.test")));
+  .where(
+    and(
+      or(like(user.email, "%@seed.moa.test"), like(user.email, "%@e2e.moa.test")),
+      EXCEPT_ADMIN ? ne(user.role, "admin") : undefined,
+    ),
+  );
 const ids = targets.map((t) => t.id);
 if (ids.length === 0) {
   console.log("[lock-seed] 바꿀 계정이 없습니다");
@@ -51,5 +59,5 @@ const changed = await db
   .returning({ id: account.id });
 const signedOut = await db.delete(session).where(inArray(session.userId, ids)).returning({ id: session.id });
 
-console.log(`[lock-seed] DB "${dbName}": 계정 ${ids.length}개 중 비밀번호 ${changed.length}개를 바꾸고, 로그인 ${signedOut.length}개를 끊었습니다`);
+console.log(`[lock-seed] DB "${dbName}"${EXCEPT_ADMIN ? " (관리자 제외)" : ""}: 계정 ${ids.length}개 중 비밀번호 ${changed.length}개를 바꾸고, 로그인 ${signedOut.length}개를 끊었습니다`);
 process.exit(0);
