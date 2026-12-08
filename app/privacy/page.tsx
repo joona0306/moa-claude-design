@@ -73,7 +73,6 @@ export default function PrivacyPage() {
         <ul className={styles.list}>
           <li>배송지는 <strong>그 프로젝트의 창작자만</strong> 볼 수 있어요. 다른 사용자는 볼 수 없어요.</li>
           <li>운영자(스터디 진행자)는 서비스 운영과 문제 해결을 위해 데이터베이스를 볼 수 있어요.</li>
-          <li>에러 기록(Sentry)에는 이름·이메일·쿠키·입력한 내용을 보내지 않도록 설정했어요.</li>
         </ul>
       </section>
 
@@ -82,7 +81,7 @@ export default function PrivacyPage() {
         <ul className={styles.list}>
           <li>데이터베이스: Neon (싱가포르 서버)</li>
           <li>화면·서버: Vercel · 프로젝트 사진: Vercel Blob</li>
-          <li>에러 기록: Sentry · 테스트 결제: 토스페이먼츠 (테스트 모드)</li>
+          <li>테스트 결제: 토스페이먼츠 (테스트 모드)</li>
         </ul>
       </section>
 

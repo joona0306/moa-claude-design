@@ -26,7 +26,7 @@ function toMessage(error: unknown): string {
     const code = error.body?.code;
     return (code && ERROR_MESSAGES[code]) || "요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.";
   }
-  console.error(error); // 예상 못 한 에러는 서버 로그(와 Sentry)에 남긴다
+  console.error(error); // 예상 못 한 에러는 서버 로그에 남긴다
   return "알 수 없는 오류가 났어요.";
 }
 

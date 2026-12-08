@@ -1,4 +1,3 @@
-import * as Sentry from "@sentry/nextjs";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { apiError } from "@/lib/api";
@@ -23,7 +22,6 @@ export async function GET(request: Request) {
     );
     return NextResponse.json(summary);
   } catch (error) {
-    Sentry.captureException(error);
     console.error("[예약 작업] 실패", error);
     return apiError("INTERNAL", "예약 작업이 실패했어요");
   }

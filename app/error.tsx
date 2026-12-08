@@ -1,6 +1,5 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -8,11 +7,11 @@ import { Button } from "@/components/ui/Button";
 
 // 페이지를 그리다 에러가 나면 보여 주는 화면 (Next.js 규칙 파일). 헤더는 그대로 두고 본문만 바뀐다.
 // (global-error.tsx 는 레이아웃까지 망가졌을 때의 마지막 화면)
-//  - 에러 내용은 사용자에게 보여 주지 않는다 (내부 정보가 새지 않게) → Sentry 로 보내고, 문의용 번호(digest)만 보여 준다
+//  - 에러 내용은 사용자에게 보여 주지 않는다 (내부 정보가 새지 않게) → 서버 로그에 남기고, 문의용 번호(digest)만 보여 준다
 //  - reset(): 이 부분만 다시 그려 본다 (일시적인 DB·네트워크 문제면 대부분 해결된다)
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    console.error(error);
   }, [error]);
 
   return (
