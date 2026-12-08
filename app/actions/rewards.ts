@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { funding, reward } from "@/db/schema";
 import { kstToday } from "@/lib/dates";
 import { findMyProject } from "@/lib/queries/projects";
+import { checkWriteLimit } from "@/lib/demo-limits";
 import { requireUser } from "@/lib/session";
 import { type FieldErrors, toFieldErrors } from "@/lib/validation/auth";
 import { REWARD_LIMITS, rewardSchema } from "@/lib/validation/reward";
@@ -46,6 +47,8 @@ export async function createReward(_prev: RewardFormState, formData: FormData): 
   if (existing.length >= REWARD_LIMITS.perProject) {
     return { error: `리워드는 프로젝트당 ${REWARD_LIMITS.perProject}개까지 만들 수 있어요`, values };
   }
+  const limited = await checkWriteLimit(db, "rewardWrite", project.creatorId);
+  if (limited) return { error: limited, values };
 
   await db.insert(reward).values({ ...parsed.data, projectId: project.id, sortOrder: existing.length });
   revalidatePath(`/projects/${project.id}`);
@@ -67,6 +70,8 @@ export async function updateReward(_prev: RewardFormState, formData: FormData): 
   if (parsed.data.limitQty !== null && parsed.data.limitQty < current.soldQty) {
     return { fields: { limitQty: `이미 ${current.soldQty}개 팔렸어요. ${current.soldQty}개 이상으로 입력해 주세요` }, values };
   }
+  const limited = await checkWriteLimit(db, "rewardWrite", project.creatorId);
+  if (limited) return { error: limited, values };
 
   await db
     .update(reward)

@@ -4,6 +4,7 @@ import { APIError } from "better-auth/api";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { SIGNUP_OPEN } from "@/lib/signup-open";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 import { type FieldErrors, signInSchema, signUpSchema, toFieldErrors } from "@/lib/validation/auth";
 
@@ -39,6 +40,7 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   const raw = readForm(formData, ["email", "username", "name", "password"]);
   const values = { email: raw.email, username: raw.username, name: raw.name }; // 비밀번호는 다시 채워 주지 않는다
   const redirectTo = safeRedirectPath(formData.get("redirect"));
+  if (!SIGNUP_OPEN) return { error: "이 데모는 회원가입을 받지 않아요. 안내된 더미 계정으로 로그인해 주세요.", values };
 
   const parsed = signUpSchema.safeParse(raw);
   if (!parsed.success) return { fields: toFieldErrors(parsed.error), values };

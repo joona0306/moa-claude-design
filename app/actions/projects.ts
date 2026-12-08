@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { project } from "@/db/schema";
 import { checkImage, deleteImageIfOurs, uploadProjectImage } from "@/lib/blob";
 import { kstToday } from "@/lib/dates";
+import { checkWriteLimit } from "@/lib/demo-limits";
 import { findMyProject, hasPaidFunding } from "@/lib/queries/projects";
 import { requireUser } from "@/lib/session";
 import { type FieldErrors, toFieldErrors } from "@/lib/validation/auth";
@@ -44,6 +45,9 @@ export async function createProject(_prev: ProjectFormState, formData: FormData)
     if (imageError) fields.image = imageError;
     return { fields, values };
   }
+
+  const limited = await checkWriteLimit(db, "projectCreate", me.id);
+  if (limited) return { error: limited, values };
 
   const imageUrl = await uploadProjectImage(me.id, image!);
   const [created] = await db

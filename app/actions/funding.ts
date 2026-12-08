@@ -3,6 +3,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { funding, project } from "@/db/schema";
+import { checkWriteLimit } from "@/lib/demo-limits";
 import { quoteFunding } from "@/lib/funding/quote";
 import { getCurrentUser } from "@/lib/session";
 import { fundingDraftSchema } from "@/lib/validation/funding";
@@ -24,6 +25,9 @@ export async function startFunding(input: unknown): Promise<StartResult> {
 
   const quote = await quoteFunding(db, me.id, draft);
   if (!quote.ok) return quote;
+
+  const limited = await checkWriteLimit(db, "fundingStart", me.id);
+  if (limited) return { ok: false, error: limited, step: null };
 
   // 주문 번호: 겹칠 일이 사실상 없는 무작위 문자열 (토스 규칙: 6~64자, 영문·숫자·-·_)
   const orderId = crypto.randomUUID();

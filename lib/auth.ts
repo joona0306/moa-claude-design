@@ -3,6 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { username } from "better-auth/plugins";
 import { db } from "@/db";
+import { SIGNUP_OPEN } from "@/lib/signup-open";
 import * as schema from "@/db/schema";
 import { serverEnv } from "@/lib/env";
 
@@ -17,6 +18,8 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
+    // 배포 환경에서는 가입을 닫는다 (/api/auth/sign-up 으로 직접 보내는 요청까지 막힌다) — lib/signup-open.ts
+    disableSignUp: !SIGNUP_OPEN,
   },
 
   user: {
