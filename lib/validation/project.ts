@@ -12,7 +12,7 @@ export const PROJECT_LIMITS = {
   goalMin: 10_000,
   goalMax: 100_000_000,
   deadlineMinDays: 1, // 가장 빠른 마감: 내일
-  deadlineMaxDays: 60, // 가장 늦은 마감: 60일 뒤
+  deadlineMaxDays: 150, // 가장 늦은 마감: 150일 뒤 (더미 데이터가 120일 넘게 모금 중으로 남도록)
 } as const;
 
 // "1,000,000" 처럼 쉼표를 넣어도 숫자로 읽는다

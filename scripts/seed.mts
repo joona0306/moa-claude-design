@@ -56,7 +56,7 @@ const PROJECTS: SeedProject[] = [
     description: "3년 동안 주문 제작으로만 만들던 조명을 처음으로 100개 생산합니다. 모인 금액은 구리판·전기 부품 구입과 공방 작업대 교체에 씁니다.",
     category: "living",
     goal: 2_000_000,
-    deadlineOffset: 12,
+    deadlineOffset: 135,
     image: photo("photo-1540932239986-30128078f3c5"),
     raisedRate: 78,
     rewards: [
@@ -72,7 +72,7 @@ const PROJECTS: SeedProject[] = [
     description: "1차 펀딩에서 주신 의견을 반영해 손잡이를 더 두껍게 바꿨어요.",
     category: "craft",
     goal: 2_000_000,
-    deadlineOffset: 5,
+    deadlineOffset: 125,
     image: photo("photo-1536936812504-0e77dc3f0b40"),
     raisedRate: 132,
     rewards: [
@@ -87,7 +87,7 @@ const PROJECTS: SeedProject[] = [
     description: "초판이 3주 만에 매진되어 2쇄를 찍습니다. 판매 수익 일부는 동네 급식소에 기부해요.",
     category: "publishing",
     goal: 1_500_000,
-    deadlineOffset: 3,
+    deadlineOffset: 120,
     image: photo("photo-1733595223339-d1ae819e4d8e"),
     raisedRate: 32,
     rewards: [
@@ -102,7 +102,7 @@ const PROJECTS: SeedProject[] = [
     description: "비행기 대신 기차를 타고 천천히 건너며 만난 사람들의 이야기입니다.",
     category: "publishing",
     goal: 2_000_000,
-    deadlineOffset: 18,
+    deadlineOffset: 140,
     image: photo("photo-1748016276313-7f9b25de7376"),
     raisedRate: 64,
     rewards: [{ title: "에세이 1권", description: "저자 서명본", price: 18_000, limitQty: null, deliveryOffset: 2 }],
@@ -114,7 +114,7 @@ const PROJECTS: SeedProject[] = [
     description: "150석 소극장에서 첫 단독 공연을 엽니다. 공연 실황은 라이브 음반으로 만들어요.",
     category: "music",
     goal: 5_000_000,
-    deadlineOffset: 9,
+    deadlineOffset: 130,
     image: photo("photo-1524368535928-5b5e00ddc76b"),
     raisedRate: 91,
     rewards: [
@@ -129,7 +129,7 @@ const PROJECTS: SeedProject[] = [
     description: "플라스틱 용기 없이 종이 포장만 사용합니다.",
     category: "beauty",
     goal: 2_000_000,
-    deadlineOffset: 20,
+    deadlineOffset: 145,
     image: photo("photo-1607006344152-62699f97b42c"),
     raisedRate: 104,
     rewards: [{ title: "비누 3개 세트", description: "무향·라벤더·쑥", price: 24_000, limitQty: null, deliveryOffset: 1 }],
