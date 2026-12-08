@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LikeButton } from "@/components/like/LikeButton";
+import { ProjectCard } from "@/components/project/ProjectCard";
 import { RewardCard } from "@/components/reward/RewardCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -13,7 +14,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { achievementRate, formatWon } from "@/lib/format";
 import { getProjectStatus, isEnded, remainingLabel } from "@/lib/project-status";
 import { getMyLikeIds } from "@/lib/queries/likes";
-import { getProjectDetail } from "@/lib/queries/listing";
+import { getProjectDetail, listSimilarProjects } from "@/lib/queries/listing";
 import { getCurrentUser } from "@/lib/session";
 import styles from "./detail.module.css";
 
@@ -42,7 +43,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   const ended = isEnded(project.deadline, now);
   const mine = me?.id === project.creatorId;
   const [, month, day] = project.deadline.split("-");
-  const likedAtRender = me ? (await getMyLikeIds(db, me.id)).includes(project.id) : false;
+  const [likedAtRender, similar] = await Promise.all([
+    me ? getMyLikeIds(db, me.id).then((ids) => ids.includes(project.id)) : false,
+    listSimilarProjects(db, { projectId: project.id, category: project.category }),
+  ]);
 
   // 후원 버튼 상태: 끝남 / 내 프로젝트 / 후원 가능 (서버도 11주차에 같은 규칙으로 한 번 더 막는다)
   const cta = ended ? (
@@ -129,6 +133,20 @@ export default async function ProjectDetailPage({ params }: Props) {
           </p>
         </section>
       </div>
+
+      {/* 이런 프로젝트도 있어요 (DESIGN.md 4절 "비슷한 프로젝트 섹션") — 기존 ProjectCard 를 그대로 쓴다 */}
+      {similar.length > 0 && (
+        <section className={`container ${styles.similar}`} aria-labelledby="similar-title">
+          <h2 id="similar-title" className="text-heading-m">
+            이런 프로젝트도 있어요
+          </h2>
+          <div className={styles.similarGrid}>
+            {similar.map((p) => (
+              <ProjectCard key={p.id} project={p} now={now} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 모바일: 스크롤해도 후원 버튼이 항상 보이게 하단에 고정 (Figma BottomBar) */}
       {/* 퍼널: 상세 보기 (15주차) — 창작자 본인이 자기 프로젝트를 보는 것은 세지 않는다 */}

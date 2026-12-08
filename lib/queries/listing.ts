@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, type SQL, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ne, type SQL, sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { funding, project, projectLike, reward, user } from "@/db/schema";
 import type { Category } from "@/lib/categories";
@@ -129,6 +129,21 @@ export async function listLikedProjects(db: Db, userId: string, limit = 100): Pr
     .leftJoin(s, eq(s.projectId, project.id))
     .where(and(eq(projectLike.userId, userId), eq(project.hidden, false)))
     .orderBy(desc(projectLike.createdAt), desc(project.id))
+    .limit(limit);
+  return toCards(rows);
+}
+
+// 상세 화면 아래 "이런 프로젝트도 있어요" (DESIGN.md 4절): 모금 중인 다른 프로젝트 3개.
+// 같은 카테고리를 먼저, 모자라면 다른 카테고리로 채운다. 그 안에서는 마감이 가까운 순
+export async function listSimilarProjects(db: Db, { projectId, category, limit = 3 }: { projectId: number; category: Category; limit?: number }): Promise<ProjectCardData[]> {
+  const s = stats(db);
+  const rows = await db
+    .select(cardColumns(s))
+    .from(project)
+    .innerJoin(user, eq(user.id, project.creatorId))
+    .leftJoin(s, eq(s.projectId, project.id))
+    .where(and(eq(project.hidden, false), ne(project.id, projectId), sql`${statusSql(s)} = 'funding'`))
+    .orderBy(sql`(${project.category} = ${category}) desc`, asc(project.deadline), asc(project.id))
     .limit(limit);
   return toCards(rows);
 }
