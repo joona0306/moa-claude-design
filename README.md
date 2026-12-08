@@ -19,11 +19,3 @@ npm run dev                  # http://localhost:3000
 2. Environment Variables 에 `.env.example` 의 값을 넣는다 (`BETTER_AUTH_URL` 은 Production 에만, 배포 주소로)
 3. Storage → Blob 을 만들어 프로젝트에 연결한다
 4. Deploy. 이후에는 `main` 에 push 하면 자동으로 배포된다
-
-## 더미 계정 비밀번호
-더미 데이터를 만드는 `scripts/seed.mts` 의 비밀번호는 코드에 공개돼 있습니다.
-배포 주소에서 아무나 로그인하지 못하게, 배포 전에 비밀번호를 바꿉니다 (데이터는 그대로).
-```bash
-NEW_SEED_PASSWORD=새비밀번호 npm run db:lock-seed
-```
-`npm run db:seed` 로 더미 데이터를 다시 만들면 비밀번호가 원래대로 돌아가니, 그때 다시 실행합니다.
