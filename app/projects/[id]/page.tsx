@@ -144,7 +144,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </h2>
           <div className={styles.similarGrid}>
             {similar.map((p) => (
-              <ProjectCard key={p.id} project={p} now={now} />
+              <ProjectCard key={p.id} project={p} now={now} compact />
             ))}
           </div>
         </section>
