@@ -22,6 +22,27 @@ https://moa-claude-design.vercel.app
 - 창작자: 프로젝트 올리기 → 리워드 추가·수정 → 스튜디오(모금 현황·후원자)
 - 여럿이 함께 쓰는 계정이라 비밀번호·프로필은 바꿀 수 없고, 프로젝트 만들기·리워드 수정·후원은 하루(후원은 한 시간) 횟수가 정해져 있습니다.
 
+## 디자인 리뉴얼
+- [brand.md](brand.md): 모아가 어떤 서비스이고 어떤 말투·느낌으로 보일지 정한 문서
+- [DESIGN.md](DESIGN.md): brand.md를 색·글자·간격·컴포넌트 규칙으로 옮긴 문서 (텀블벅 DESIGN.md는 섹션 구성만 참고)
+- [Claude Design 요청 문구](design-assets/claude-design-prompts.md)
+
+| 바뀐 것 | 전 | 후 |
+| --- | --- | --- |
+| 버튼·입력칸·수량 칸·머리말 메뉴 모서리 | 6px | 12px |
+| 일반 링크 | 빨간 글자 | 본문 색 + 밑줄 (빨강은 달성률·후원하기에만) |
+| 상세 화면 아래 | 없음 | "이런 프로젝트도 있어요" 3개 (같은 카테고리 먼저) |
+| 상세 화면 찜 옆 | 없음 | 공유 단추 (휴대폰은 기기 공유 창, 컴퓨터는 링크 복사) |
+
+| | 전 | 후 |
+| --- | --- | --- |
+| 메인 | ![메인 전](design-assets/before/home-desktop.jpg) | ![메인 후](design-assets/after/home-desktop.jpg) |
+| 상세 | ![상세 전](design-assets/before/detail-desktop.jpg) | ![상세 후](design-assets/after/detail-desktop.jpg) |
+
+| 상세 아래 (컴퓨터) | 상세 아래 (휴대폰) |
+| --- | --- |
+| ![이런 프로젝트도 있어요 컴퓨터](design-assets/after/detail-similar-desktop.jpg) | ![이런 프로젝트도 있어요 휴대폰](design-assets/after/detail-similar-mobile.jpg) |
+
 ## 내 컴퓨터에서 실행
 ```bash
 npm install
