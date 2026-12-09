@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { LikeButton } from "@/components/like/LikeButton";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { RewardCard } from "@/components/reward/RewardCard";
+import { ShareButton } from "@/components/share/ShareButton";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -63,10 +64,11 @@ export default async function ProjectDetailPage({ params }: Props) {
     </ButtonLink>
   );
 
-  // 찜 버튼(하트 + 개수)을 후원 버튼 왼쪽에 (Figma BottomBar)
+  // 찜 버튼(하트 + 개수)과 공유 버튼을 후원 버튼 왼쪽에 (Figma BottomBar, DESIGN.md 4절)
   const ctaRow = (
     <>
       <LikeButton projectId={project.id} title={project.title} variant="labeled" count={project.likeCount} likedAtRender={likedAtRender} />
+      <ShareButton title={project.title} />
       {cta}
     </>
   );
