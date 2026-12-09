@@ -15,7 +15,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
-  padding-bottom: calc(88px + var(--spacing-xl)); /* 하단 고정 바에 가리지 않게 */
+  padding-bottom: var(--spacing-xl);
+}
+
+/* 하단 고정 바 높이(단추 48px + 위아래 여백)만큼 페이지 끝을 띄운다
+   → 맨 아래까지 내려도 본문과 푸터가 바에 가리지 않는다 */
+:global(body):has(.bar) {
+  padding-bottom: calc(48px + 2 * var(--spacing-md));
 }
 
 /* 틀린 칸으로 이동(focus)할 때, 칸과 그 아래 이유 문장이 하단 고정 바에 가리지 않게 여유를 두고 스크롤 (19주차) */

@@ -1,5 +1,11 @@
 .page {
-  padding-bottom: calc(72px + var(--spacing-2xl)); /* 하단 고정 바에 가리지 않게 */
+  padding-bottom: var(--spacing-2xl);
+}
+
+/* 하단 고정 바 높이(단추 52px + 위아래 여백)만큼 페이지 끝을 띄운다
+   → 맨 아래까지 내려도 본문과 푸터가 바에 가리지 않는다 (1024px 이상은 바가 없어 0) */
+:global(body):has(.bottomBar) {
+  padding-bottom: calc(52px + 2 * var(--spacing-md));
 }
 
 .layout {
@@ -130,6 +136,10 @@
 
   .bottomBar {
     display: none;
+  }
+
+  :global(body):has(.bottomBar) {
+    padding-bottom: 0;
   }
 }
 
