@@ -34,12 +34,13 @@
   transform: scale(1.03);
 }
 
-/* 제목은 최대 2줄, 넘치면 … */
+/* 제목은 한 줄, 넘치면 … — 제목 길이와 상관없이 카드마다 진행 막대가 같은 높이에 오게.
+   .link 가 align-items: flex-start 라 폭을 100% 로 묶어야 카드 밖으로 넘치지 않는다 */
 .title {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  max-width: 100%;
   overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .stats {

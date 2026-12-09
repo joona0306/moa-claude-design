@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <ToastProvider>
               <StudyNotice />
               <AppHeader />
-              {children}
+              <div className="page-body">{children}</div>
               <AppFooter />
             </ToastProvider>
           </HydrationBoundary>

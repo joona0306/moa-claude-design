@@ -185,6 +185,14 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* 내용이 짧은 화면(로그인·빈 목록·없는 페이지)에서도 푸터가 화면 맨 아래에 붙게: 본문 칸(.page-body)이 남는 높이를 채운다 */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-body {
+  flex: 1 0 auto;
 }
 
 h1,
